@@ -47,8 +47,34 @@ Predictive analytics exercise for identifying customers at risk of churn. The ma
 
 ## Results snapshot (CV, numeric-only baseline)
 - Class balance: ~26.5% churn.
-- Best-performing model (5-fold stratified CV): Logistic Regression (ROC-AUC ~0.81, PR-AUC ~0.60, recall ~0.74, F1 ~0.59). SVM is close; KNN/RF show lower recall.
-- Interpretation: prioritize PR-AUC/recall for churn; default to LogReg for balance + interpretability.
+- 5-fold stratified CV (positive class = churn), mean scores:
+
+  | Model | ROC-AUC | PR-AUC | Recall | F1 |
+  | --- | --- | --- | --- | --- |
+  | LogReg | ~0.81 | ~0.60 | ~0.74 | ~0.59 |
+  | SVM | ~0.80 | ~0.54 | ~0.74 | ~0.59 |
+  | KNN | ~0.80 | ~0.59 | ~0.46 | ~0.53 |
+  | RandomForest | ~0.77 | ~0.56 | ~0.45 | ~0.50 |
+
+- Interpretation: prioritize PR-AUC/recall for churn; default to LogReg for balance + interpretability (SVM close; KNN/RF lower recall).
+
+## Interpretation notes (CV results)
+- **Metrics in brief**:
+  - ROC-AUC = overall ranking quality.
+  - PR-AUC = how well we surface churners when positives are rare.
+  - Recall = % churners caught; precision = % of our flags that are truly churn; F1 balances precision/recall.
+- **Objective trade-off**:
+  - If we care about saving as many churners as possible, favor higher recall/PR-AUC (accept more outreach).
+  - If outreach is costly, favor higher precision (fewer false alarms).
+- **Results (5-fold CV averages)**:
+  - **LogReg** (~0.81 ROC-AUC, ~0.60 PR-AUC, recall ~0.74, F1 ~0.59): best balance—high recall, decent precision, stable, easy to explain.
+  - **SVM** (~0.80 ROC-AUC, ~0.54 PR-AUC, recall ~0.74): similar recall but lower PR-AUC → more false positives; viable, less interpretable.
+  - **KNN** (~0.80 ROC-AUC, ~0.59 PR-AUC, recall ~0.46): higher precision but misses many churners; weaker if goal is to catch leavers.
+  - **RandomForest** (~0.77 ROC-AUC, ~0.56 PR-AUC, recall ~0.45): weakest recall/ROC here; unlikely top pick.
+- **Recommendation**:
+  - Default to **Logistic Regression** (best PR-AUC/recall balance + interpretability).
+  - Consider **SVM** only if a slight gain elsewhere justifies complexity.
+  - Skip **KNN/RF** as primaries due to low recall.
 
 ## REST exposure (concept)
 - Persist the trained pipeline (preprocessor + model) with `joblib` to `models/churn_pipeline.joblib` (`uv run python scripts/train_pipeline.py`).
