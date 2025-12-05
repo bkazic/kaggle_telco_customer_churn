@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "telco-churn"
+version = "0.1.0"
+description = "Telco Customer Churn prediction (EDA, feature engineering, modeling, evaluation)."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Blaz" }]
+dependencies = [
+    "jupyter>=1.1.1",
+    "matplotlib>=3.10.7",
+    "numpy>=2.2.6",
+    "pandas>=2.3.3",
+    "scikit-learn>=1.7.2",
+    "seaborn>=0.13.2",
+]
+
+[tool.uv]
+# Keep dependencies declared here via `uv add`. Lockfile: uv.lock.

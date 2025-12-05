@@ -1,0 +1,17 @@
+# Data and artifacts
+data/
+*.csv
+*.parquet
+*.docx
+
+# Python cache and build
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.egg-info/
+
+# Editors / OS
+.DS_Store
+
+# Virtual envs
+.venv/
