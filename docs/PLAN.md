@@ -29,10 +29,10 @@
 - [x] Summarize results and usage in `README.md`; update PLAN/CONTEXT with decisions and findings.
 - [x] Describe REST exposure approach in README.
 - [ ] REST tech plan and tasks
-  - [ ] Serialize trained pipeline (preprocessor + model) to `models/churn_pipeline.joblib`.
-  - [ ] Add FastAPI skeleton with Pydantic schema for features, `/predict` (proba + label with threshold), `/health`.
+  - [x] Serialize trained pipeline (preprocessor + model) to `models/churn_pipeline.joblib`.
+  - [x] Add FastAPI skeleton with Pydantic schema for features, `/predict` (proba + label with threshold), `/health`.
   - [ ] Optionally add Dockerfile to serve app on port 8000.
-  - [ ] Document run steps (uv install, joblib path, env vars) in README.
+  - [x] Document run steps (uv install, joblib path, env vars) in README.
 
 ## Decisions and assumptions
 - Kaggle dataset will be obtained manually and kept out of git.

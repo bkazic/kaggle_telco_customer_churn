@@ -51,12 +51,31 @@ Predictive analytics exercise for identifying customers at risk of churn. The ma
 - Interpretation: prioritize PR-AUC/recall for churn; default to LogReg for balance + interpretability.
 
 ## REST exposure (concept)
-- Persist the trained pipeline (preprocessor + model) with `joblib` (e.g., `models/churn_pipeline.joblib`).
-- Serve via FastAPI (example sketch):
-  - On startup: load the joblib pipeline; define a Pydantic model matching feature schema (same columns as training, including categoricals/numerics).
-  - Endpoint: `POST /predict` accepts a JSON body (list of records), runs `pipeline.predict_proba`, returns probabilities and labels using a chosen threshold.
-  - Add a `health` endpoint; consider logging and basic input validation.
-- Packaging: pin dependencies in `pyproject.toml`, include `models/` in artifact; optionally add a simple `Dockerfile` exposing port 8000.
+- Persist the trained pipeline (preprocessor + model) with `joblib` to `models/churn_pipeline.joblib` (`uv run python scripts/train_pipeline.py`).
+- Serve via FastAPI (`uv run uvicorn app:app --reload --port 8000`):
+  - Pydantic schema matches training features; `POST /predict` accepts a list of records, returns probability + label (threshold param).
+  - `GET /health` reports model-loaded status.
+- (Optional) Add a `Dockerfile` to containerize the API if you need deployment packaging.
+
+## How to test the API
+1. Train/save the pipeline: `uv run python scripts/train_pipeline.py` (writes `models/churn_pipeline.joblib`).
+2. Start API: `uv run uvicorn app:app --reload --port 8000`.
+3. Health check: `curl -s http://localhost:8000/health`.
+4. Prediction (example payload):
+   ```bash
+   curl -s -X POST http://localhost:8000/predict \
+     -H "Content-Type: application/json" \
+     -d '[{
+       "gender":"Female","SeniorCitizen":0,"Partner":"Yes","Dependents":"No",
+       "tenure":12,"PhoneService":"Yes","MultipleLines":"No",
+       "InternetService":"DSL","OnlineSecurity":"No","OnlineBackup":"Yes",
+       "DeviceProtection":"No","TechSupport":"No","StreamingTV":"Yes",
+      "StreamingMovies":"No","Contract":"Month-to-month","PaperlessBilling":"Yes",
+      "PaymentMethod":"Electronic check","MonthlyCharges":65.0,"TotalCharges":780.0
+    }]'
+   ```
+   Expect probability 0–1 and a label (0/1). Adjust `?threshold=0.6` to tune precision/recall trade-off.
+5. Default threshold can be set via env var `THRESHOLD` (e.g., `THRESHOLD=0.6 uv run uvicorn app:app --reload --port 8000`). Response echoes the threshold used.
 
 ## Dependencies (current)
 - pandas, numpy, scikit-learn, seaborn, matplotlib, jupyter (managed via `uv sync` with `uv.lock`).
