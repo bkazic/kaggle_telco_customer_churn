@@ -24,6 +24,7 @@
   - [x] `viz.py`: plot_class_balance; plot_roc_pr; plot_confusion_matrix; plot_feature_importance (coef/importances).
   - [x] Notebook skeleton (`notebooks/churn_model_EDA.ipynb`): EDA, čiščenje + feature eng, CV rezultati, končna eval + viz, modulized pipelines appended.
   - [x] Docs update: README (uporaba modulov/notebooka, rezultati, REST), PLAN, PROJECT_CONTEXT (ugotovitve o podatkih).
+  - [x] Added API smoke tests (`tests/test_app.py`) for `/health` and `/predict`.
 - [x] Develop `notebooks/churn_model.ipynb` that uses the modular code.
 - [x] Run stratified CV, collect metrics (ROC-AUC, PR-AUC, precision/recall/F1), and generate plots.
 - [x] Summarize results and usage in `README.md`; update PLAN/CONTEXT with decisions and findings.

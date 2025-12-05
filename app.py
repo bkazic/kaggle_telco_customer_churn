@@ -87,7 +87,7 @@ def predict(payload: List[CustomerFeatures], threshold: Optional[float] = None):
         raise HTTPException(status_code=503, detail="Model not loaded")
 
     th = DEFAULT_THRESHOLD if threshold is None else threshold
-    df = pd.DataFrame([p.dict() for p in payload])
+    df = pd.DataFrame([p.model_dump() for p in payload])
     if "customerID" in df.columns:
         df = df.drop(columns=["customerID"])
 

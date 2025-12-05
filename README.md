@@ -77,5 +77,9 @@ Predictive analytics exercise for identifying customers at risk of churn. The ma
    Expect probability 0–1 and a label (0/1). Adjust `?threshold=0.6` to tune precision/recall trade-off.
 5. Default threshold can be set via env var `THRESHOLD` (e.g., `THRESHOLD=0.6 uv run uvicorn app:app --reload --port 8000`). Response echoes the threshold used.
 
+## Tests
+- Ensure the model file exists (`uv run python scripts/train_pipeline.py`).
+- Run API smoke tests: `uv run pytest -q tests/test_app.py`
+
 ## Dependencies (current)
 - pandas, numpy, scikit-learn, seaborn, matplotlib, jupyter (managed via `uv sync` with `uv.lock`).
