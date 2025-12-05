@@ -38,5 +38,25 @@ Predictive analytics exercise for identifying customers at risk of churn. The ma
 - Activate the `uv` environment, ensure data is in place, then run the notebook end-to-end.
 - For script-based runs, a CLI entrypoint under `src/churn` can be added later (to batch-train/evaluate).
 
+## Modular code (under `src/churn`)
+- `data.py`: load dataset, coerce `TotalCharges`, drop tenure=0, stratified split helper.
+- `features.py`: add derived features (e.g., `avg_monthly_cost`), split numeric/categorical, build preprocessors (scaling + one-hot).
+- `model.py`: build baseline estimators (LogReg/KNN/SVM/RF), wrap in pipelines, run stratified CV.
+- `eval.py`: fit/evaluate models with ROC/PR-AUC, precision/recall/F1, confusion matrix; threshold tuning helper.
+- `viz.py`: quick plots for class balance, ROC/PR curves, and confusion matrices.
+
+## Results snapshot (CV, numeric-only baseline)
+- Class balance: ~26.5% churn.
+- Best-performing model (5-fold stratified CV): Logistic Regression (ROC-AUC ~0.81, PR-AUC ~0.60, recall ~0.74, F1 ~0.59). SVM is close; KNN/RF show lower recall.
+- Interpretation: prioritize PR-AUC/recall for churn; default to LogReg for balance + interpretability.
+
+## REST exposure (concept)
+- Persist the trained pipeline (preprocessor + model) with `joblib` (e.g., `models/churn_pipeline.joblib`).
+- Serve via FastAPI (example sketch):
+  - On startup: load the joblib pipeline; define a Pydantic model matching feature schema (same columns as training, including categoricals/numerics).
+  - Endpoint: `POST /predict` accepts a JSON body (list of records), runs `pipeline.predict_proba`, returns probabilities and labels using a chosen threshold.
+  - Add a `health` endpoint; consider logging and basic input validation.
+- Packaging: pin dependencies in `pyproject.toml`, include `models/` in artifact; optionally add a simple `Dockerfile` exposing port 8000.
+
 ## Dependencies (current)
 - pandas, numpy, scikit-learn, seaborn, matplotlib, jupyter (managed via `uv sync` with `uv.lock`).

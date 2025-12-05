@@ -43,4 +43,3 @@ Kaj naj vsebuje rešitev:
 o	vaš pristop, 
 o	rezultate metrik in 
 o	kako uporabiti celoto.
-
